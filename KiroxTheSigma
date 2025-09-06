@@ -1,0 +1,22 @@
+-- Very Cool Script
+-- Made By Kirox
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+
+-- MUSTARDDDDDDD
+local AutoReload = true
+
+RunService.RenderStepped:Connect(function()
+    if AutoReload and LocalPlayer.Character then
+        local tool = LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Ammo") and tool:FindFirstChild("Reload") then
+            local ammo = tool.Ammo.Value
+            if ammo <= 0 then
+                -- Fire the reload remote (kirox likes kids)
+                tool.Reload:FireServer()
+            end
+        end
+    end
+end)
